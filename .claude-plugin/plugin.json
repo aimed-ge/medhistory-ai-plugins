@@ -1,0 +1,25 @@
+{
+  "name": "medhistory",
+  "displayName": "MedHistory",
+  "version": "1.0.0",
+  "description": "Ask Claude about your MedHistory.ge family health record in Georgian or English: biomarker results and trends with normal ranges, out-of-range values, your timeline of lab reports, your possible health status and AI summary, questions to bring to your doctor, and where in Georgia a lab panel can be taken and at what price. Read-only.",
+  "author": {
+    "name": "MedHistory",
+    "email": "contact@medhistory.ge",
+    "url": "https://medhistory.ge"
+  },
+  "homepage": "https://medhistory.ge",
+  "privacyPolicyUrl": "https://medhistory.ge/privacy",
+  "icon": ".claude-plugin/icon.png",
+  "license": "MIT",
+  "keywords": [
+    "health",
+    "lab-results",
+    "blood-test",
+    "biomarkers",
+    "family-health",
+    "medical-records",
+    "georgia",
+    "georgian"
+  ]
+}
