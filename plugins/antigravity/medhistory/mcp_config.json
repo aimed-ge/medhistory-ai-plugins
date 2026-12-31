@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "medhistory": {
+      "url": "https://api.medhistory.ge/mcp"
+    }
+  }
+}

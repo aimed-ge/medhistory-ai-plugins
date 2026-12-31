@@ -14,7 +14,7 @@
   "supportUrl": "https://medhistory.ge/en/contact",
   "privacyPolicyUrl": "https://medhistory.ge/en/privacy",
   "termsOfServiceUrl": "https://medhistory.ge/en/terms",
-  "icon": "./assets/icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "license": "MIT",
   "keywords": [
     "health",

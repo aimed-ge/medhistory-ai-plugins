@@ -135,10 +135,30 @@ Gemini-ს აპი ასეთ კავშირს ჯერ მხოლ�
 
 ## For maintainers
 
-All assistants share `skills/`. Each has its own small manifest: `.claude-plugin/` and `.mcp.json` (Claude),
-`plugin.json` and `mcp.json` (ChatGPT and Codex), `.antigravity-plugin/` and `mcp_config.json` (Antigravity),
-`gemini-extension.json` (Gemini CLI). Before every release, raise the version in all four manifests and run
-`python3 scripts/package.py check`. `python3 scripts/package.py build` makes the ZIP for OpenAI's portal in `dist/`.
+Each assistant has its own self-contained plugin folder, and only that folder reaches its users:
+
+| Folder | Its own files, edited there |
+| --- | --- |
+| `plugins/claude/medhistory` | `.claude-plugin/plugin.json`, `.mcp.json` |
+| `plugins/chatgpt/medhistory` (ChatGPT and Codex) | `plugin.json`, `mcp.json` |
+| `plugins/gemini/medhistory` | `gemini-extension.json` |
+| `plugins/antigravity/medhistory` | `plugin.json`, `mcp_config.json` |
+
+Everything else in those folders is a committed copy. Edit `skills/`, `assets/icon.png`, `LICENSE` and this README at the
+root, then run `python3 scripts/package.py sync`. Each folder's README is this one with only that assistant's install
+steps.
+
+These files stay at the root because the assistants look for them there:
+
+- `.claude-plugin/marketplace.json` and `.agents/plugins/marketplace.json` list the plugin for Claude and for Codex.
+- `gemini-extension.json` and `skills/`: Gemini CLI installs an extension only from the root of a repository.
+- `.antigravity-plugin/plugin.json`, `mcp_config.json`, `skills/` and `assets/icon.png`: the documented Antigravity
+  install takes a repository address and reads its root.
+
+The three manifests among them are copies that `sync` makes from `plugins/`. Before every release, raise the version in
+all four manifests under `plugins/`, then run `sync` and `python3 scripts/package.py check`.
+`python3 scripts/package.py build` makes the ZIP for OpenAI's portal in `dist/`. In Claude's directory portal, the plugin
+path is `plugins/claude/medhistory`.
 
 ## License
 

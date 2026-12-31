@@ -8,7 +8,7 @@
   "plugins": [
     {
       "name": "medhistory",
-      "source": "./",
+      "source": "./plugins/claude/medhistory",
       "description": "Ask about your MedHistory.ge family health record in Georgian or English. Read-only."
     }
   ]

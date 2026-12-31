@@ -7,8 +7,8 @@
     {
       "name": "medhistory",
       "source": {
-        "source": "url",
-        "url": "https://github.com/aimed-ge/medhistory-ai-plugins.git"
+        "source": "local",
+        "path": "./plugins/chatgpt/medhistory"
       },
       "policy": {
         "installation": "AVAILABLE",
