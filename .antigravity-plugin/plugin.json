@@ -1,0 +1,30 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "medhistory",
+  "displayName": "MedHistory",
+  "version": "1.1.0",
+  "description": "Ask about your MedHistory.ge family health record in Georgian or English: lab results, trends, doctors' documents and visit preparation. Read-only.",
+  "logo": "assets/icon.png",
+  "suggestedPrompts": [
+    "How is my health according to my latest results?",
+    "Show how my cholesterol changed over time.",
+    "Prepare me for my next doctor's visit."
+  ],
+  "author": {
+    "name": "MedHistory",
+    "url": "https://medhistory.ge"
+  },
+  "homepage": "https://medhistory.ge",
+  "repository": "https://github.com/aimed-ge/medhistory-ai-plugins",
+  "license": "MIT",
+  "keywords": [
+    "health",
+    "lab-results",
+    "blood-test",
+    "biomarkers",
+    "family-health",
+    "medical-records",
+    "georgia",
+    "georgian"
+  ]
+}

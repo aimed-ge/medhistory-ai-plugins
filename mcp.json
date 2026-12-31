@@ -1,0 +1,22 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "medhistory": {
+      "type": "streamable-http",
+      "url": "https://api.medhistory.ge/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://api.medhistory.ge/oauth/authorize",
+            "tokenUrl": "https://api.medhistory.ge/oauth/token",
+            "registrationUrl": "https://api.medhistory.ge/oauth/register",
+            "client": {
+              "mode": "dcr"
+            }
+          }
+        }
+      }
+    }
+  }
+}

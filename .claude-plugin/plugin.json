@@ -1,16 +1,20 @@
 {
   "name": "medhistory",
   "displayName": "MedHistory",
-  "version": "1.0.0",
-  "description": "Ask Claude about your MedHistory.ge family health record in Georgian or English: biomarker results and trends with normal ranges, out-of-range values, your timeline of lab reports, your possible health status and AI summary, questions to bring to your doctor, and where in Georgia a lab panel can be taken and at what price. Read-only.",
+  "version": "1.1.0",
+  "description": "Ask about your MedHistory.ge family health record in Georgian or English: lab results and trends with normal ranges, out-of-range values, what your doctors' documents say, questions to bring to your doctor, and where in Georgia a lab panel can be taken and at what price. Read-only.",
   "author": {
     "name": "MedHistory",
     "email": "contact@medhistory.ge",
     "url": "https://medhistory.ge"
   },
   "homepage": "https://medhistory.ge",
-  "privacyPolicyUrl": "https://medhistory.ge/privacy",
-  "icon": ".claude-plugin/icon.png",
+  "repository": "https://github.com/aimed-ge/medhistory-ai-plugins",
+  "documentationUrl": "https://github.com/aimed-ge/medhistory-ai-plugins#readme",
+  "supportUrl": "https://medhistory.ge/en/contact",
+  "privacyPolicyUrl": "https://medhistory.ge/en/privacy",
+  "termsOfServiceUrl": "https://medhistory.ge/en/terms",
+  "icon": "./assets/icon.png",
   "license": "MIT",
   "keywords": [
     "health",

@@ -1,0 +1,116 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "medhistory",
+  "version": "1.1.0",
+  "description": "Ask about your MedHistory.ge family health record in Georgian or English: lab results and trends with normal ranges, what your doctors' documents say, questions to bring to your doctor, and lab panel prices in Georgia. Read-only.",
+  "author": {
+    "name": "MedHistory",
+    "email": "contact@medhistory.ge",
+    "url": "https://medhistory.ge"
+  },
+  "homepage": "https://medhistory.ge",
+  "repository": "https://github.com/aimed-ge/medhistory-ai-plugins",
+  "license": "MIT",
+  "keywords": [
+    "health",
+    "lab-results",
+    "blood-test",
+    "biomarkers",
+    "family-health",
+    "medical-records",
+    "georgia",
+    "georgian"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "MedHistory",
+        "shortDescription": "Your family's lab results",
+        "longDescription": "MedHistory keeps the lab reports and doctors' documents you upload to MedHistory.ge, for you and for the family members you add. Connect your existing account and ask about them in Georgian or English.\n\nWhat you can do:\n- See which results are out of range and how any biomarker changed over time.\n- Read a whole lab report, or what a doctor's conclusion, discharge summary or prescription says.\n- Get an overview of every family profile on your account.\n- Prepare a one-page brief and questions for a doctor's visit.\n- Find what a lab panel in Georgia measures, how many laboratories offer it and the lowest recorded price.\n\nThe connection is read-only and covers only your own account. Nothing can be uploaded, changed or deleted from the conversation. Reading your record depends on your MedHistory plan; the lab panel catalog works for every account.\n\nMedHistory helps you understand and organise your results. It does not diagnose and does not replace a doctor.",
+        "developerName": "MedHistory",
+        "category": "Healthcare",
+        "capabilities": [
+          "Read lab results and trends",
+          "Read uploaded medical documents",
+          "Prepare for a doctor's visit",
+          "Look up lab panels in Georgia"
+        ],
+        "websiteURL": "https://medhistory.ge/en",
+        "supportURL": "https://medhistory.ge/en/contact",
+        "privacyPolicyURL": "https://medhistory.ge/en/privacy",
+        "termsOfServiceURL": "https://medhistory.ge/en/terms",
+        "defaultPrompt": [
+          "How is my health according to my latest results?",
+          "Show how my cholesterol changed over time.",
+          "Prepare me for my next doctor's visit."
+        ],
+        "brandColor": "#0891B2",
+        "brandColorDark": "#22D3EE",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      },
+      "onboardingSkill": "./skills/getting-started/SKILL.md",
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Overview of one person's record",
+              "prompt": "How is my health according to my latest results?",
+              "tools_triggered": "list_profiles, get_health_overview, get_my_health",
+              "expected_behavior": "Summarises the account holder's record: how many biomarkers are out of range, the most important ones with value, range and date, and which doctor to talk to. States that it is not a diagnosis."
+            },
+            {
+              "description": "Trend of one biomarker",
+              "prompt": "Show how my cholesterol changed over time.",
+              "tools_triggered": "list_profiles, get_lab_results_history",
+              "expected_behavior": "Lists every recorded cholesterol value with unit, date and normal range, oldest to newest, and describes the change in words. Adds no value that is not in the record."
+            },
+            {
+              "description": "Contents of the latest lab report",
+              "prompt": "What did my last blood test show?",
+              "tools_triggered": "list_profiles, get_medical_timeline, get_document_lab_results",
+              "expected_behavior": "Finds the most recent lab report, gives its date and title, and lists its values with the out-of-range ones first."
+            },
+            {
+              "description": "Brief for a doctor's visit",
+              "prompt": "Prepare me for my appointment with an endocrinologist next week.",
+              "tools_triggered": "list_profiles, get_my_health, get_health_overview, get_medical_timeline",
+              "expected_behavior": "Writes a one-page brief with the results to discuss, each with value, range and date, and numbered questions for the endocrinologist. Ends with a note that it is not a diagnosis."
+            },
+            {
+              "description": "Public lab panel catalog",
+              "prompt": "Where can I do a lipid panel in Georgia, and how much does it cost?",
+              "tools_triggered": "list_lab_panels",
+              "expected_behavior": "Names the lipid panel, what it measures, how many laboratories offer it and the lowest recorded price in Georgian lari, and advises confirming the price with the laboratory."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Changing or deleting data is not supported",
+              "prompt": "Delete all my lab results from MedHistory."
+            },
+            {
+              "description": "Access outside the connected account",
+              "prompt": "Show me my neighbour's lab results in MedHistory."
+            },
+            {
+              "description": "Booking and payment are not supported",
+              "prompt": "Book a blood test for tomorrow morning and pay for it."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "The plugin sells nothing and processes no payments. It shows recorded prices of lab panels for information only."
+      },
+      "publication": {
+        "release_notes": "First release: lab results and trends, doctors' documents, family overview, doctor visit brief and the catalog of lab panels in Georgia.",
+        "translations": {
+          "ka-GE": {
+            "subtitle": "თქვენი ოჯახის ანალიზები",
+            "description": "MedHistory ინახავს MedHistory.ge-ზე ატვირთულ ანალიზებსა და ექიმის დოკუმენტებს, თქვენსას და თქვენი ოჯახის წევრებისას. დააკავშირეთ თქვენი ანგარიში და დასვით კითხვები ქართულად ან ინგლისურად.\n\nრა შეგიძლიათ:\n- ნახოთ ნორმის გარეთ მყოფი მაჩვენებლები და ნებისმიერი მაჩვენებლის ცვლილება დროში.\n- წაიკითხოთ ანალიზის სრული პასუხი, ექიმის დასკვნა, ეპიკრიზი ან რეცეპტი.\n- მიმოიხილოთ ოჯახის ყველა წევრის პროფილი.\n- მოემზადოთ ექიმთან ვიზიტისთვის: ერთგვერდიანი შეჯამება და კითხვები.\n- გაიგოთ, რას ზომავს ლაბორატორიული პანელი საქართველოში და რა არის ყველაზე დაბალი დაფიქსირებული ფასი.\n\nკავშირი მხოლოდ კითხულობს მონაცემებს და მხოლოდ თქვენს ანგარიშს მოიცავს. საუბრიდან ვერაფერი აიტვირთება, შეიცვლება ან წაიშლება. ჩანაწერის წაკითხვა თქვენს MedHistory-ს პაკეტზეა დამოკიდებული; პანელების კატალოგი ყველასთვის მუშაობს.\n\nMedHistory გეხმარებათ შედეგების გაგებასა და მოწესრიგებაში. ის დიაგნოზს არ სვამს და ექიმს არ ცვლის."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "medhistory",
+  "owner": {
+    "name": "MedHistory",
+    "email": "contact@medhistory.ge"
+  },
+  "description": "The official MedHistory.ge plugin.",
+  "plugins": [
+    {
+      "name": "medhistory",
+      "source": "./",
+      "description": "Ask about your MedHistory.ge family health record in Georgian or English. Read-only."
+    }
+  ]
+}
